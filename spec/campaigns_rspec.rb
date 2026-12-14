@@ -194,4 +194,45 @@ RSpec.describe MailerLite::Campaigns do
       expect(stub).to have_been_requested
     end
   end
+
+  describe 'deliverability checks' do
+    include_context 'with the dummy API token'
+
+    let(:url) { "#{MAILERLITE_API_URL}/campaigns/42/deliverability-checks" }
+
+    it 'starts a check' do
+      stub = stub_request(:post, url)
+             .with(headers: { 'Authorization' => 'Bearer dummy_token' })
+             .to_return(status: 202, body: load_fixture('deliverability_check_started').to_json,
+                        headers: { 'Content-Type' => 'application/json' })
+
+      response = campaigns.start_deliverability_check(42)
+
+      expect(stub).to have_been_requested
+      check = JSON.parse(response.body.to_s)['data']
+      expect(check['status']).to eq 'pending'
+      expect(check['score']).to be_nil
+    end
+
+    it 'gets a check' do
+      stub = stub_request(:get, "#{url}/1")
+             .to_return(status: 200, body: load_fixture('deliverability_check').to_json,
+                        headers: { 'Content-Type' => 'application/json' })
+
+      response = campaigns.get_deliverability_check(campaign_id: '42', check_id: '1')
+
+      expect(stub).to have_been_requested
+      check = JSON.parse(response.body.to_s)['data']
+      expect(check['score']).to eq 82
+      expect(check['checks'][0]['findings'][0]['phrase']).to eq 'act now'
+    end
+
+    it 'rejects an ID that is not a number' do
+      expect { campaigns.start_deliverability_check('42/cancel') }.to raise_error(MailerLite::InvalidIdError)
+      expect { campaigns.get_deliverability_check(campaign_id: '42', check_id: '../1') }
+        .to raise_error(MailerLite::InvalidIdError)
+      expect { campaigns.get_deliverability_check(campaign_id: '', check_id: '1') }
+        .to raise_error(MailerLite::EmptyIdError)
+    end
+  end
 end

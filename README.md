@@ -59,6 +59,8 @@ For more information how to obtain an API key visit the [following link](https:/
     - [Update a campaign](#update-a-campaign)
     - [Schedule a campaign](#schedule-a-campaign)
     - [Cancel a campaign](#cancel-a-campaign)
+    - [Start a deliverability check](#start-a-deliverability-check)
+    - [Get a deliverability check](#get-a-deliverability-check)
     - [Delete a campaign](#delete-a-campaign)
     - [Get subscribers activity for a campaign](#get-subscribers-activity-for-a-campaign)
   - [Emails](#emails)
@@ -595,6 +597,35 @@ campaigns = MailerLite::Campaigns.new
 campaign_id = 123456
 
 campaigns.cancel(campaign_id)
+```
+
+### Start a deliverability check
+
+<a name="start-a-deliverability-check"></a>
+
+Checks a draft campaign's content and inbox placement before you send it. Content checks finish in seconds, but inbox placement takes a few minutes, so poll the check until `status` is `complete` or `failed`. Starting a check while one is running, or before the email has changed, returns the existing check. You can start 10 checks per hour per account.
+
+```ruby
+require "mailerlite-ruby"
+
+campaigns = MailerLite::Campaigns.new
+
+response = campaigns.start_deliverability_check(123456)
+check_id = JSON.parse(response.body.to_s)['data']['id']
+```
+
+### Get a deliverability check
+
+<a name="get-a-deliverability-check"></a>
+
+`score` is nil until the check is complete. `is_outdated` turns true once the email changes, so start a new check after editing it.
+
+```ruby
+require "mailerlite-ruby"
+
+campaigns = MailerLite::Campaigns.new
+
+campaigns.get_deliverability_check(campaign_id: 123456, check_id: check_id)
 ```
 
 ### Delete a campaign

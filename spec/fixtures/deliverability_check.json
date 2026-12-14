@@ -1,0 +1,139 @@
+{
+  "data": {
+    "id": "1",
+    "campaign_id": "42",
+    "status": "complete",
+    "checked_at": "2026-12-08 10:00:00",
+    "completed_at": "2026-12-08 10:00:20",
+    "is_outdated": false,
+    "has_sending_domain": true,
+    "score": 82,
+    "checks": [
+      {
+        "type": "spam_phrases",
+        "category": "content",
+        "status": "complete",
+        "conclusion": "warning",
+        "findings": [
+          {
+            "type": "spam_phrase",
+            "phrase": "act now",
+            "location": "subject"
+          }
+        ]
+      },
+      {
+        "type": "links_images",
+        "category": "content",
+        "status": "complete",
+        "conclusion": "warning",
+        "findings": [
+          {
+            "type": "image_missing_alt",
+            "src": "https://example.com/images/banner.png"
+          },
+          {
+            "type": "broken_link",
+            "url": "https://example.com/old-page",
+            "status": 404
+          }
+        ]
+      },
+      {
+        "type": "spam_assassin",
+        "category": "content",
+        "status": "complete",
+        "conclusion": "success",
+        "findings": []
+      },
+      {
+        "type": "spf",
+        "category": "auth",
+        "status": "complete",
+        "conclusion": "success",
+        "findings": []
+      },
+      {
+        "type": "dkim",
+        "category": "auth",
+        "status": "complete",
+        "conclusion": "success",
+        "findings": []
+      },
+      {
+        "type": "dmarc",
+        "category": "auth",
+        "status": "complete",
+        "conclusion": null,
+        "findings": [
+          {
+            "type": "no_dmarc_policy",
+            "domain": "example.com",
+            "policy": "none"
+          }
+        ]
+      },
+      {
+        "type": "blacklist",
+        "category": "auth",
+        "status": "complete",
+        "conclusion": "success",
+        "findings": []
+      }
+    ],
+    "placement": {
+      "status": "pending",
+      "completed_at": null,
+      "weighted": true,
+      "percentages": {
+        "inbox": 88.5,
+        "spam": 11.5,
+        "not_checked": 0
+      },
+      "untested_audience_share": 12.4,
+      "providers": [
+        {
+          "provider": "gmail",
+          "status": "checked",
+          "audience_share": 54.2,
+          "percentages": {
+            "inbox": 100,
+            "spam": 0,
+            "not_checked": 0
+          }
+        },
+        {
+          "provider": "microsoft",
+          "status": "checked",
+          "audience_share": 21.3,
+          "percentages": {
+            "inbox": 50,
+            "spam": 50,
+            "not_checked": 0
+          }
+        },
+        {
+          "provider": "yahoo",
+          "status": "pending",
+          "audience_share": 8.1,
+          "percentages": {
+            "inbox": 0,
+            "spam": 0,
+            "not_checked": 0
+          }
+        },
+        {
+          "provider": "gmx",
+          "status": "not_checked",
+          "audience_share": 4,
+          "percentages": {
+            "inbox": 0,
+            "spam": 0,
+            "not_checked": 100
+          }
+        }
+      ],
+      "spam_warnings": []
+    }
+  }
+}
