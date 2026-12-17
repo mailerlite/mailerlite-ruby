@@ -1,0 +1,26 @@
+{
+  "data": {
+    "id": "1",
+    "campaign_id": "42",
+    "status": "pending",
+    "checked_at": "2026-12-08 10:00:00",
+    "completed_at": null,
+    "is_outdated": false,
+    "has_sending_domain": true,
+    "score": null,
+    "checks": [],
+    "placement": {
+      "status": "pending",
+      "completed_at": null,
+      "weighted": false,
+      "percentages": {
+        "inbox": 0,
+        "spam": 0,
+        "not_checked": 0
+      },
+      "untested_audience_share": null,
+      "providers": [],
+      "spam_warnings": []
+    }
+  }
+}

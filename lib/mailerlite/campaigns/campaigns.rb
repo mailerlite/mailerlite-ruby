@@ -189,6 +189,31 @@ module MailerLite
       client.http.post("#{MAILERLITE_API_URL}/campaigns/#{campaign_id}/cancel")
     end
 
+    # Starts a deliverability check of a draft campaign: its content and its inbox placement.
+    # Content checks finish in seconds; inbox placement takes a few minutes, so poll `get_deliverability_check`.
+    # Returns the running check instead of starting another. Limited to 10 starts per hour per account.
+    #
+    # @param campaign_id [String, Integer] the ID of the campaign
+    # @return [HTTP::Response] the response from the API
+    # @raise [MailerLite::EmptyIdError, MailerLite::InvalidIdError, TypeError] if the ID is not valid
+    def start_deliverability_check(campaign_id)
+      campaign_id = Params.path_id(campaign_id, 'campaign_id')
+      Request.call(client, :post, "/campaigns/#{campaign_id}/deliverability-checks")
+    end
+
+    # Returns a deliverability check of a campaign. `score` is nil until the check is complete, and
+    # `is_outdated` is true once the email has changed since the check ran.
+    #
+    # @param campaign_id [String, Integer] the ID of the campaign
+    # @param check_id [String, Integer] the ID of the deliverability check
+    # @return [HTTP::Response] the response from the API
+    # @raise [MailerLite::EmptyIdError, MailerLite::InvalidIdError, TypeError] if an ID is not valid
+    def get_deliverability_check(campaign_id:, check_id:)
+      campaign_id = Params.path_id(campaign_id, 'campaign_id')
+      check_id = Params.path_id(check_id, 'check_id')
+      Request.call(client, :get, "/campaigns/#{campaign_id}/deliverability-checks/#{check_id}")
+    end
+
     # Deletes the specified campaign.
     #
     # @param campaign_id [String] the ID of the campaign to delete
